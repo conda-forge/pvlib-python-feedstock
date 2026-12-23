@@ -20,13 +20,14 @@ outputs:
       script: python -m pip install . --no-deps -vv
     requirements:
       host:
-        - numpy >=1.21.2
-        - pandas >=1.3.3
+        - numpy >=1.23.2
+        - pandas >=1.5.0
         - pip
-        - python >=3.10
+        - python {{ python_min }}
         - pytz
         - requests
-        - scipy >=1.7.2
+        - python-tzdata
+        - scipy >=1.9.2
         - h5py
         - numba >=0.17.0
         - ephem
@@ -35,19 +36,22 @@ outputs:
         - setuptools_scm >=6.2
         - setuptools >=70.1
       run:
-        - numpy >=1.21.2
-        - pandas >=1.3.3
+        - numpy >=1.23.2
+        - pandas >=1.5.0
         - pip
-        - python >=3.10
+        - python >={{ python_min }}
         - pytz
         - requests
-        - scipy >=1.7.2
+        - python-tzdata
+        - scipy >=1.9.2
         - h5py
         - numba >=0.17.0
         - ephem
         - statsmodels
         - importlib-metadata
     test:
+      requires:
+        - python {{ python_min }}
       imports:
         - pvlib
 
@@ -55,9 +59,14 @@ outputs:
     build:
       noarch: python
     requirements:
+      host:
+        - python {{ python_min }}
       run:
+        - python >={{ python_min }}
         - {{ pin_subpackage(name, exact=True) }}
     test:
+      requires:
+        - python {{ python_min }}
       imports:
         - pvlib
 
